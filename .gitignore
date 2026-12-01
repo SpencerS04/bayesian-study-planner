@@ -15,6 +15,7 @@ venv/
 credentials.json
 token.json
 client_secret*.json
+.env
 
 # OS / editor
 .DS_Store

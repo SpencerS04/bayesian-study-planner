@@ -14,11 +14,13 @@ bayesian-study-planner/
 │ ├── inference.py # Variable Elimination queries (ExamSuccess, Stress)
 │ ├── decision.py # actions, utility function, expected utility
 │ ├── calendar_api.py # Google Calendar insert/clear functions
+│ ├── config.py # loads the calendar ID from .env
 │ ├── scenarios.py # struggling/average/advanced student evidence
 │ └── main.py # runs the full pipeline
 ├── notebooks/ # demo notebook for the presentation
 ├── results/ # charts and tables from scenarios
 ├── docs/ # setup guide, model design, CPT explanations, inference task
+├── scripts/ # calendar smoke test
 ├── tests/
 ├── requirements.txt
 └── README.md
@@ -32,7 +34,12 @@ pip install -r requirements.txt
 pytest
 ```
 
-See [docs/setup.md](docs/setup.md) for the Google Calendar API setup.
+See [docs/setup.md](docs/setup.md) for the Google Calendar API setup, then put your
+calendar ID in `.env` and check the connection with:
+
+```bash
+python -m scripts.calendar_smoke_test
+```
 
 ## Documentation
 
