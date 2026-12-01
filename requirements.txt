@@ -1,0 +1,15 @@
+# Bayesian network modelling and inference
+pgmpy>=1.0
+networkx>=3.0
+
+# Data handling and plots for scenario results
+pandas>=2.0
+matplotlib>=3.8
+
+# Google Calendar API
+google-api-python-client>=2.100
+google-auth-httplib2>=0.2
+google-auth-oauthlib>=1.2
+
+# Testing
+pytest>=8.0
