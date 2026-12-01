@@ -31,3 +31,42 @@ These steps happen in the Google Cloud console and can't be scripted from this r
 6. In Google Calendar, create a separate calendar (e.g. "Study Planner Test") so the
    planner never touches your real events. Its calendar ID is under
    *Settings → Settings for my calendars → Integrate calendar*.
+
+## Connecting the planner to your calendar
+
+1. Copy the template and add your test calendar's ID:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   ```
+   STUDY_CALENDAR_ID=abc123...@group.calendar.google.com
+   ```
+
+   `.env` is in `.gitignore`, so the ID stays out of the repo.
+
+2. Schedule a test event (a light review tomorrow evening):
+
+   ```bash
+   python -m scripts.calendar_smoke_test
+   ```
+
+   The first run opens a browser to sign in. Google may warn that the app is
+   unverified, which is expected for a testing-mode app: continue with your test
+   user account. The script prints a link to the new event.
+
+3. Try the other actions, or remove the test events:
+
+   ```bash
+   python -m scripts.calendar_smoke_test --action intense --date 2026-12-05
+   python -m scripts.calendar_smoke_test --action rest
+   python -m scripts.calendar_smoke_test --clear
+   ```
+
+Each planner event is tagged with a private `studyPlanner` property. Scheduling a
+day first removes that day's earlier planner events, and `--clear` deletes only
+tagged events, so other events on the calendar are never touched.
+
+If you change the API scope in `src/calendar_api.py`, delete `token.json` so the
+next run signs in again with the new permissions.
