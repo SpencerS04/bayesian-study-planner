@@ -11,16 +11,34 @@ Use a calendar API to build a personalized, Bayesian study planning system. The 
 bayesian-study-planner/
 ├── src/
 │ ├── model.py # Bayes net structure + CPTs
+│ ├── inference.py # Variable Elimination queries (ExamSuccess, Stress)
 │ ├── decision.py # actions, utility function, expected utility
 │ ├── calendar_api.py # Google Calendar insert/clear functions
 │ ├── scenarios.py # struggling/average/advanced student evidence
 │ └── main.py # runs the full pipeline
 ├── notebooks/ # demo notebook for the presentation
 ├── results/ # charts and tables from scenarios
-├── docs/ # report, network diagram
+├── docs/ # setup guide, model design, CPT explanations, inference task
 ├── tests/
 ├── requirements.txt
 └── README.md
+
+## Getting Started
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+```
+
+See [docs/setup.md](docs/setup.md) for the Google Calendar API setup.
+
+## Documentation
+
+- [Model design](docs/model_design.md): variables, network structure, decision node
+- [CPT explanations](docs/cpt_explanations.md): every handcrafted parameter and its reasoning
+- [Inference task](docs/inference_task.md): query variables, algorithm, example results
 
 ## Weekly Timeline
 
