@@ -21,6 +21,11 @@ and how many days are left, which study action should go on the calendar today?*
 
 ## Structure
 
+![Network diagram](network_diagram.png)
+
+The image is generated from `src/model.py` with `python -m src.diagram`. The same
+structure as a Mermaid chart:
+
 ```mermaid
 graph TD
     P[ProbabilityDifficulty] --> M[Mastery]

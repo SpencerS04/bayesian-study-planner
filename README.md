@@ -17,6 +17,7 @@ bayesian-study-planner/
 │ ├── config.py # loads the calendar ID from .env
 │ ├── scenarios.py # struggling/average/advanced student evidence
 │ ├── results.py # generates the tables and charts in results/
+│ ├── diagram.py # draws docs/network_diagram.png from the model
 │ └── main.py # runs the full pipeline
 ├── notebooks/ # demo notebook for the presentation
 ├── results/ # charts and tables from scenarios
@@ -70,7 +71,7 @@ python -m src.results
 
 ## Documentation
 
-- [Model design](docs/model_design.md): variables, network structure, decision node
+- [Model design](docs/model_design.md): variables, network structure ([diagram](docs/network_diagram.png)), decision node
 - [CPT explanations](docs/cpt_explanations.md): every handcrafted parameter and its reasoning
 - [Inference task](docs/inference_task.md): query variables, algorithm, example results
 - [Decision layer](docs/decision.md): actions, utility function, expected utility, results by student type
