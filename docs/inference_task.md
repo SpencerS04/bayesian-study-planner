@@ -81,16 +81,16 @@ Low current stress, exam in 1–3 days:
 |---------|--------|---------|----------------|
 | Struggling (all hard) | intense | 0.605 | 0.40 |
 | | light | 0.473 | 0.15 |
-| | rest | 0.366 | 0.10 |
+| | rest | 0.367 | 0.10 |
 | Average (Bayes nets hard) | intense | 0.728 | 0.40 |
 | | light | 0.674 | 0.15 |
-| | rest | 0.568 | 0.10 |
+| | rest | 0.577 | 0.10 |
 | Advanced (all easy) | intense | 0.786 | 0.40 |
 | | light | 0.783 | 0.15 |
-| | rest | 0.716 | 0.10 |
+| | rest | 0.736 | 0.10 |
 
 This shows the trade-off the decision layer has to resolve. An intense block
 raises a struggling student's pass probability by 24 points over a rest day, but
-an advanced student gains only 7 points for the same increase in stress.
+an advanced student gains only 5 points for the same increase in stress.
 P(high stress) does not depend on the concept difficulties: in this network,
 stress depends only on current stress, the action, and days remaining.
