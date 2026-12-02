@@ -1,0 +1,10 @@
+student,action,expected_utility,p_pass,p_high_stress,chosen
+Struggling,intense,32.858,0.5656,0.7,True
+Struggling,light,26.5901,0.4309,0.4,False
+Struggling,rest,21.6298,0.3363,0.25,False
+Average,intense,45.0438,0.6874,0.7,False
+Average,light,46.5948,0.6309,0.4,True
+Average,rest,42.6053,0.5461,0.25,False
+Advanced,intense,50.736,0.7444,0.7,False
+Advanced,light,57.3483,0.7385,0.4,False
+Advanced,rest,58.3755,0.7038,0.25,True
