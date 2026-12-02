@@ -10,8 +10,6 @@ import warnings
 warnings.filterwarnings("ignore", category=FutureWarning, module="pgmpy")
 
 import matplotlib
-
-matplotlib.use("Agg")  # write files only, no window
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
@@ -74,7 +72,16 @@ def _difficulty_summary(student_name):
     return "hard: " + ", ".join(names[h] for h in hard)
 
 
-def plot_comparison(table, path):
+def _finish(fig, path):
+    """Save and close the figure if a path is given, otherwise return it (e.g. for a notebook)."""
+    if path is None:
+        return fig
+    fig.savefig(path)
+    plt.close(fig)
+    return path
+
+
+def plot_comparison(table, path=None):
     """Grouped bars: expected utility of each action for each student."""
     fig, ax = plt.subplots(figsize=(8, 4.8))
     students = list(dict.fromkeys(table.student))
@@ -102,8 +109,7 @@ def plot_comparison(table, path):
                   f"Same situation for everyone: {situation['current_stress']} current stress, "
                   f"{situation['days_left']} days until the exam. Only concept difficulty differs.")
     fig.subplots_adjust(top=top, bottom=0.16, left=0.1, right=0.97)
-    fig.savefig(path)
-    plt.close(fig)
+    return _finish(fig, path)
 
 
 def _action_cells(ax, matrix, row_labels, col_labels, text):
@@ -123,7 +129,7 @@ def _action_cells(ax, matrix, row_labels, col_labels, text):
         spine.set_visible(False)
 
 
-def plot_decision_grid(grid, path):
+def plot_decision_grid(grid, path=None):
     """Best action for each student and situation."""
     days = ["few", "some", "many"]
     rows, labels = [], []
@@ -140,11 +146,10 @@ def plot_decision_grid(grid, path):
     top = _header(fig, "Chosen action by student and situation",
                   "The planner only schedules intense blocks for struggling students close to the exam.")
     fig.subplots_adjust(top=top - 0.06, bottom=0.04, left=0.26, right=0.97)  # room for the day labels
-    fig.savefig(path)
-    plt.close(fig)
+    return _finish(fig, path)
 
 
-def plot_countdown(plans, path):
+def plot_countdown(plans, path=None):
     """Day-by-day plan for each student over the last two weeks before the exam."""
     days = list(plans[0].days_left)
     rows = [list(plan.action) for plan in plans]
@@ -156,11 +161,11 @@ def plot_countdown(plans, path):
     top = _header(fig, "Two-week schedule leading up to the exam",
                   "Every student starts highly stressed. The plan is re-run each day as stress and days left change.")
     fig.subplots_adjust(top=top, bottom=0.16, left=0.12, right=0.98)
-    fig.savefig(path)
-    plt.close(fig)
+    return _finish(fig, path)
 
 
 def main():
+    matplotlib.use("Agg")  # only writing files, no windows
     RESULTS_DIR.mkdir(exist_ok=True)
     planner = PlannerInference()
 

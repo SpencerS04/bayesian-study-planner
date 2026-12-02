@@ -19,7 +19,7 @@ bayesian-study-planner/
 │ ├── results.py # generates the tables and charts in results/
 │ ├── diagram.py # draws docs/network_diagram.png from the model
 │ └── main.py # runs the full pipeline
-├── notebooks/ # demo notebook for the presentation
+├── notebooks/ # demo.ipynb walks through the pipeline for the presentation
 ├── results/ # charts and tables from scenarios
 ├── docs/ # setup guide, model design, CPT explanations, inference task
 ├── scripts/ # calendar smoke test
@@ -61,6 +61,13 @@ To use one of the simulated students instead of individual difficulty flags:
 
 ```bash
 python -m src.main --days 2 --student struggling --stress high
+```
+
+For the presentation, [notebooks/demo.ipynb](notebooks/demo.ipynb) walks through the
+network, a query, the expected utility table, and the scenario charts:
+
+```bash
+jupyter notebook notebooks/demo.ipynb
 ```
 
 Regenerate the scenario tables and charts in `results/` with:
