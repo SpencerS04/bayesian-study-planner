@@ -41,6 +41,20 @@ calendar ID in `.env` and check the connection with:
 python -m scripts.calendar_smoke_test
 ```
 
+## Running the Planner
+
+Run the full pipeline (evidence, then inference, then decision, then calendar update)
+by describing the student and the exam:
+
+```bash
+python -m src.main --exam-date 2026-12-10 --probability hard --bayes-nets hard --decision-theory hard --stress low
+```
+
+Add `--dry-run` to see the decision without touching the calendar. Leave out any
+difficulty or stress flag that is unknown, and the model uses its prior instead.
+`--date` plans a day other than today, and `--stress-weight` changes how much
+stress counts against passing. Run `python -m src.main --help` for every option.
+
 ## Documentation
 
 - [Model design](docs/model_design.md): variables, network structure, decision node
