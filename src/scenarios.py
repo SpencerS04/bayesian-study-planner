@@ -90,3 +90,30 @@ def decision_grid(planner=None):
                 })
     return pd.DataFrame(rows)
 
+
+# How today's action changes tomorrow's CurrentStress in the countdown simulation.
+NEXT_STRESS = {"intense": lambda s: "high", "light": lambda s: s, "rest": lambda s: "low"}
+
+
+def simulate_countdown(student_key, days_before_exam=14, initial_stress="high", planner=None):
+    """Plan every day from `days_before_exam` days out until the day before the exam.
+
+    The planner is re-run each day with the updated situation: one day fewer,
+    and a current stress level that follows from yesterday's action (an intense
+    block leaves the student stressed, a rest day calms them down, a light
+    review leaves stress where it was).
+    """
+    planner = planner or PlannerInference()
+    stress = initial_stress
+    rows = []
+    for days_left in range(days_before_exam, 0, -1):
+        decision = decide(student_evidence(student_key, stress, days_left), planner)
+        rows.append({
+            "student": STUDENTS[student_key].name,
+            "days_left": days_left,
+            "current_stress": stress,
+            "action": decision.best_action,
+            "expected_utility": decision.expected_utilities[decision.best_action],
+        })
+        stress = NEXT_STRESS[decision.best_action](stress)
+    return pd.DataFrame(rows)
