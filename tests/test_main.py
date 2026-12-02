@@ -89,3 +89,16 @@ def test_main_uses_the_calendar_when_not_a_dry_run(monkeypatch, capsys):
     pipeline.main(["--days", "20", "--stress", "high", "--date", "2026-12-03"])
     assert len(service.store) == 1
     assert "Added to calendar" in capsys.readouterr().out
+
+
+def test_student_flag_fills_in_difficulties(capsys):
+    pipeline.main(["--days", "2", "--student", "advanced", "--stress", "high", "--dry-run"])
+    out = capsys.readouterr().out
+    assert "BayesNetsDifficulty=easy" in out
+    assert "rest day" in out
+
+
+def test_individual_flags_override_the_student_profile(capsys):
+    pipeline.main(["--days", "2", "--student", "advanced", "--bayes-nets", "hard", "--dry-run"])
+    out = capsys.readouterr().out
+    assert "BayesNetsDifficulty=hard" in out and "ProbabilityDifficulty=easy" in out
