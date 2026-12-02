@@ -1,0 +1,15 @@
+student,days_left,current_stress,action,expected_utility
+Struggling,14,high,rest,51.7428
+Struggling,13,low,light,60.3959
+Struggling,12,low,light,60.3959
+Struggling,11,low,light,60.3959
+Struggling,10,low,light,60.3959
+Struggling,9,low,light,60.3959
+Struggling,8,low,light,60.3959
+Struggling,7,low,light,52.0748
+Struggling,6,low,light,52.0748
+Struggling,5,low,light,52.0748
+Struggling,4,low,light,52.0748
+Struggling,3,low,intense,44.0204
+Struggling,2,high,intense,32.858
+Struggling,1,high,intense,32.858

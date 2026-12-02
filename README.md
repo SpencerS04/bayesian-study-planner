@@ -16,6 +16,7 @@ bayesian-study-planner/
 │ ├── calendar_api.py # Google Calendar insert/clear functions
 │ ├── config.py # loads the calendar ID from .env
 │ ├── scenarios.py # struggling/average/advanced student evidence
+│ ├── results.py # generates the tables and charts in results/
 │ └── main.py # runs the full pipeline
 ├── notebooks/ # demo notebook for the presentation
 ├── results/ # charts and tables from scenarios
@@ -55,12 +56,25 @@ difficulty or stress flag that is unknown, and the model uses its prior instead.
 `--date` plans a day other than today, and `--stress-weight` changes how much
 stress counts against passing. Run `python -m src.main --help` for every option.
 
+To use one of the simulated students instead of individual difficulty flags:
+
+```bash
+python -m src.main --days 2 --student struggling --stress high
+```
+
+Regenerate the scenario tables and charts in `results/` with:
+
+```bash
+python -m src.results
+```
+
 ## Documentation
 
 - [Model design](docs/model_design.md): variables, network structure, decision node
 - [CPT explanations](docs/cpt_explanations.md): every handcrafted parameter and its reasoning
 - [Inference task](docs/inference_task.md): query variables, algorithm, example results
 - [Decision layer](docs/decision.md): actions, utility function, expected utility, results by student type
+- [Scenario simulation](docs/scenarios.md): simulated students, charts, and the calendar demo
 
 ## Weekly Timeline
 

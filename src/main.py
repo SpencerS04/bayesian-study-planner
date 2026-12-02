@@ -5,6 +5,7 @@ Examples (from the project root):
     python -m src.main --exam-date 2026-12-10 --probability hard --bayes-nets hard \\
         --decision-theory hard --stress low
     python -m src.main --days 10 --bayes-nets hard --stress high --dry-run
+    python -m src.main --days 2 --student struggling --stress high
 
 Any concept difficulty or stress level you leave out is treated as unknown,
 so the model falls back to its prior for that variable.
@@ -22,6 +23,7 @@ from src.calendar_api import get_service, schedule_action
 from src.config import get_calendar_id
 from src.decision import ACTIONS, decide
 from src.inference import days_to_state
+from src.scenarios import STUDENTS
 
 CONCEPT_ARGS = {
     "probability": "ProbabilityDifficulty",
@@ -64,6 +66,8 @@ def parse_args(argv=None):
     exam.add_argument("--days", type=int, help="days until the exam (instead of --exam-date)")
     parser.add_argument("--date", type=date.fromisoformat, default=date.today(),
                         help="day to plan, YYYY-MM-DD (default: today)")
+    parser.add_argument("--student", choices=list(STUDENTS),
+                        help="use a simulated student's concept difficulties (individual flags override it)")
     for arg in CONCEPT_ARGS:
         flag = "--" + arg.replace("_", "-")
         parser.add_argument(flag, choices=["easy", "hard"], help=f"how hard {arg.replace('_', ' ')} is for you")
@@ -82,9 +86,13 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    evidence = build_evidence(
-        args.days, args.stress, **{arg: getattr(args, arg) for arg in CONCEPT_ARGS}
-    )
+    difficulties = {arg: getattr(args, arg) for arg in CONCEPT_ARGS}
+    if args.student:
+        profile = STUDENTS[args.student].difficulties
+        for arg, node in CONCEPT_ARGS.items():
+            if difficulties[arg] is None:
+                difficulties[arg] = profile[node]
+    evidence = build_evidence(args.days, args.stress, **difficulties)
 
     print(f"Planning {args.date} ({args.days} days until the exam)")
     print("Evidence: " + ", ".join(f"{k}={v}" for k, v in evidence.items()))
