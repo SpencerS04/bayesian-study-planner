@@ -46,6 +46,7 @@ python -m scripts.calendar_smoke_test
 - [Model design](docs/model_design.md): variables, network structure, decision node
 - [CPT explanations](docs/cpt_explanations.md): every handcrafted parameter and its reasoning
 - [Inference task](docs/inference_task.md): query variables, algorithm, example results
+- [Decision layer](docs/decision.md): actions, utility function, expected utility, results by student type
 
 ## Weekly Timeline
 
