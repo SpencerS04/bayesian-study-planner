@@ -52,7 +52,8 @@ def test_decision_matches_highest_expected_utility(planner):
         (STRUGGLING, "high", "few", "intense"),  # still worth the stress this close to the exam
         (AVERAGE, "low", "some", "light"),       # steady review is enough
         (AVERAGE, "low", "few", "light"),
-        (ADVANCED, "high", "some", "rest"),      # already prepared, so reduce stress
+        (ADVANCED, "high", "few", "rest"),       # already prepared, so reduce stress
+        (ADVANCED, "high", "some", "rest"),
         (ADVANCED, "high", "many", "rest"),
     ],
 )
@@ -76,3 +77,9 @@ def test_summary_marks_the_best_action(planner):
     result = decide(student(STRUGGLING, "low", "few"), planner)
     marked = [line for line in result.summary().splitlines() if line.endswith("*")]
     assert len(marked) == 1 and marked[0].startswith("intense")
+
+
+def test_concept_difficulty_alone_changes_the_action(planner):
+    """Same stress and days left, only the concept difficulties differ."""
+    actions = [decide(student(d, "high", "few"), planner).best_action for d in (STRUGGLING, AVERAGE, ADVANCED)]
+    assert actions == ["intense", "light", "rest"]

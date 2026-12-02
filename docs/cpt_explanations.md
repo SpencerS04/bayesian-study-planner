@@ -57,13 +57,13 @@ example a new student who has not taken a quiz on that topic yet.
 | medium | rest | 0.35 | 0.58 | 0.72 |
 | high | intense | 0.93 | 0.94 | 0.95 |
 | high | light | 0.90 | 0.92 | 0.94 |
-| high | rest | 0.82 | 0.88 | 0.92 |
+| high | rest | 0.86 | 0.89 | 0.92 |
 
 - **Mastery sets the baseline.** A high-mastery student is likely to be prepared
   whatever they do today. A low-mastery student is not.
 - **More study today always helps:** intense > light > rest in every row.
 - **The gap between actions shrinks as mastery rises.** Intense vs rest is a
-  47-point difference for low mastery with few days left, but only 11 points for
+  47-point difference for low mastery with few days left, but only 7 points for
   high mastery. Advanced students have diminishing returns from extra study.
 - **The gap also shrinks as days remaining grow.** With 8+ days left, a rest day
   can be made up later, so today's choice matters less (low mastery: 0.60 vs 0.42).
@@ -134,3 +134,13 @@ study were too small to outweigh the stress they caused, so intense was never th
 best choice. Raising the low- and medium-mastery intense rows and making
 `ExamSuccess` more sensitive to preparedness fixed that, without breaking any of
 the orderings listed above.
+
+A second, smaller change came when building the scenarios. The rubric asks for
+concept difficulty on its own to change the action, so the scenarios keep current
+stress and days remaining fixed and vary only the difficulties. Under the first
+values, an all-easy student who was stressed with 1–3 days left was still told
+to do a light review, because a rest day dropped their preparedness from 0.90 to
+0.82. That is a large loss for a student who already knows the material, and it
+contradicts the diminishing-returns idea above. The high-mastery rest row was
+raised from (0.82, 0.88, 0.92) to (0.86, 0.89, 0.92). Now the three students
+get intense, light and rest in the same situation.

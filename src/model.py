@@ -80,7 +80,7 @@ _PREPAREDNESS_HIGH = {
     ("medium", "rest"):    (0.35, 0.58, 0.72),
     ("high",   "intense"): (0.93, 0.94, 0.95),
     ("high",   "light"):   (0.90, 0.92, 0.94),
-    ("high",   "rest"):    (0.82, 0.88, 0.92),
+    ("high",   "rest"):    (0.86, 0.89, 0.92),
 }
 PREPAREDNESS_TABLE = {
     (mastery, action, days): [1 - p_high, p_high]
