@@ -2,10 +2,8 @@
 
 ## Python environment
 
-The project targets Python 3.12 (pgmpy and the Google client libraries support it well).
-
 ```bash
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
